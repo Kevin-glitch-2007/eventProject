@@ -1,0 +1,36 @@
+.event-list {
+  margin-top: 20px;
+}
+
+.event-list-title {
+  margin-bottom: 20px;
+  color: #1f2937;
+}
+
+.event-list-loading {
+  text-align: center;
+  padding: 40px;
+}
+
+.loader {
+  border: 3px solid #f3f4f6;
+  border-top: 3px solid #4f46e5;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 16px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.event-list-empty {
+  text-align: center;
+  padding: 40px;
+  color: #6b7280;
+  background: white;
+  border-radius: 12px;
+}
