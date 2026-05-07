@@ -23,9 +23,14 @@ function App() {
 
   // Charger les statistiques
   const loadStats = async () => {
-    const response = await eventService.getStats();
-    if (response?.success) {
-      setStats(response.data);
+    try {
+      const response = await eventService.getStats();
+      console.log('Stats chargées:', response);
+      if (response?.success) {
+        setStats(response.data);
+      }
+    } catch (error) {
+      console.error('Erreur chargement stats:', error);
     }
   };
 
@@ -33,13 +38,13 @@ function App() {
     loadStats();
   }, [events]);
 
-  const handleCreateEvent = async (eventData) => {
-    await createEvent(eventData);
+  const handleCreateEvent = async (eventData, imageFile) => {
+    await createEvent(eventData, imageFile);
     await loadStats();
   };
 
-  const handleUpdateEvent = async (eventData) => {
-    await updateEvent(editingEvent._id, eventData);
+  const handleUpdateEvent = async (eventData, imageFile) => {
+    await updateEvent(editingEvent._id, eventData, imageFile);
     setEditingEvent(null);
     await loadStats();
   };
@@ -79,7 +84,7 @@ function App() {
 
       <div className="container" id="home">
         <div className="hero-section">
-          <h1>Gestion d'Événements</h1>
+          <h1>🎉 Gestion d'Événements</h1>
           <p>Créez, gérez et suivez vos événements facilement</p>
         </div>
 
